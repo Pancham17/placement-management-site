@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container top">
+      <div class="brand">Placement Management</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="max-width:420px;margin:22px auto">
+      <h2 style="color:#0b5ed7">Create account</h2>
+      <form class="form" action="#" method="post">
+        <select name="role" required>
+          <option value="">Select role</option>
+          <option value="student">Student</option>
+          <option value="recruiter">Recruiter</option>
+          <option value="officer">Placement Officer</option>
+        </select>
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <input type="password" placeholder="Confirm password" required>
+        <button type="submit">Sign up</button>
+      </form>
+      <p style="margin-top:10px;font-size:0.9rem">Demo site only — forms do not save data.</p>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 Placement Management System</footer>
+</body>
+</html>

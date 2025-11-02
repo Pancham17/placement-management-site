@@ -1,0 +1,187 @@
+/* Professional-looking, responsive CSS (HTML + CSS only) */
+:root{
+  --blue: #0b5ed7;
+  --indigo: #0f4fc4;
+  --muted: #6b7280;
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --max-width: 1200px;
+  --gap: 24px;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg) 0%, #eef1f8 100%);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+
+  /* layout: push footer to bottom */
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* Keep main area flexible so footer stays at bottom */
+main{flex:1}
+
+/* central container */
+.container{
+  max-width:var(--max-width);
+  width:clamp(300px, 92%, var(--max-width));
+  margin:0 auto;
+  padding:28px 0;
+}
+
+/* Header */
+.header{
+  background: linear-gradient(90deg, var(--blue), var(--indigo));
+  color:#fff;
+  padding:18px 0;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+}
+.header .top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:0.2px;
+}
+.nav{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.nav a{
+  color:rgba(255,255,255,0.95);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:0.95rem;
+}
+.nav a:hover{background:rgba(255,255,255,0.08)}
+
+/* Hero - larger and more prominent */
+.hero{
+  background:
+    linear-gradient(180deg, rgba(4,7,33,0.18), rgba(4,7,33,0.14)),
+    url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=60') center/cover no-repeat;
+  color:#fff;
+  padding:64px 32px;
+  border-radius:var(--radius);
+  text-align:center;
+  margin:24px 0;
+  box-shadow: var(--shadow);
+  min-height:340px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:18px;
+}
+.hero h1{
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  line-height:1.02;
+  margin-bottom:2px;
+  letter-spacing: -0.2px;
+}
+.hero p{
+  font-size:1rem;
+  color:rgba(255,255,255,0.9);
+  max-width:760px;
+  margin:0 auto;
+}
+.btn{
+  display:inline-block;
+  background:#fff;
+  color:var(--indigo);
+  padding:12px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:700;
+  box-shadow:0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Grid & cards */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:var(--gap);
+  margin-top:20px;
+}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  box-shadow: var(--shadow);
+  text-align:center;
+  min-height:140px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+}
+.card img{width:60px;height:60px;object-fit:cover;margin:0 auto}
+.card h3{color:var(--indigo);font-size:1.05rem}
+.small{font-size:0.95rem;color:var(--muted)}
+
+/* Forms */
+.form input,.form select,.form textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #e6e9ef;
+  background:#fff;
+  font-size:0.98rem;
+}
+.form button{
+  background:var(--indigo);
+  color:#fff;
+  padding:12px 16px;
+  border-radius:10px;
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(15,23,42,0.06);
+}
+
+/* Footer - full width, stays at bottom */
+.footer{
+  width:100%;
+  background: linear-gradient(90deg, #0b4bd6, #0838b3);
+  color:#fff;
+  padding:22px 0;
+  margin-top:auto;
+  box-shadow: 0 -6px 18px rgba(2,6,23,0.06);
+  text-align: center; /* center footer text */
+}
+.footer .container{display:flex;align-items:center;justify-content:center;gap:12px} /* center container items */
+.footer small{color:rgba(255,255,255,0.9)}
+
+/* utility */
+.center{text-align:center}
+
+/* Desktop spacing tweaks */
+@media (min-width:1200px){
+  .container{padding:36px 0}
+  .hero{padding:88px 48px; min-height:420px}
+}
+
+/* Mobile */
+@media (max-width:700px){
+  .header .top{flex-direction:column;align-items:flex-start;gap:10px}
+  .nav a{padding:8px 10px;font-size:0.95rem}
+  .hero{padding:28px 18px;min-height:240px}
+  .grid{gap:14px}
+  .footer .container{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 0}
+}
